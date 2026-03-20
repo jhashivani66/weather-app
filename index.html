@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+  <style>
+    body{
+        font-family: Arial;
+        background: linear-gradient(to right,#4facfe,#00f2fe);
+        display:flax;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .weather-box{
+        background-color: aliceblue;
+        padding: 50px;
+        border-radius: 15px;
+        text-align: center;
+
+    }
+    .input{
+        padding: 10px;
+        margin: 20px;
+        width: 100px;
+    }
+    .button{
+        padding:10px 20px;
+background:#007BFF;
+color:red;
+border:none;
+cursor:pointer;
+    }
+   button:hover{
+background:green
+}
+  </style>
+
+<script>
+    function getWeather(){
+
+let city = document.getElementById("city").value;
+
+let apiKey = "c1324d2dc150cdd16a01073f212c3e8a";
+
+let url =  `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+fetch(url)
+.then(response => response.json())
+.then(data => {
+
+let temp = data.main.temp;
+let weather = data.weather[0].main;
+
+document.getElementById("result").innerHTML =
+`Temperature: ${temp} °C <br> Weather: ${weather}`;
+
+})
+
+.catch(() => {
+document.getElementById("result").innerHTML = "City not found";
+});
+
+}
+</script>
+</head>
+ 
+<body>
+    <div class="weather-box">
+       <h1>weather app</h1>
+       <input type="text" id="city" placeholder="enter city name">
+       <button onclick="getWeather()">search</button>
+       <div id="result"></div>
+
+    </div>
+</body>
+</html>
